@@ -33,6 +33,9 @@ import { BulkActionToolbar, BulkSelection } from '@/components/bulk-action-toolb
 import { useItems, useItem, useItemTypes, useReanalyzeItem, useCancelAnalysis, useBulkDeleteItems, useBulkReanalyzeItems, useBulkCancelAnalysis, useBulkRotateItems, useBulkRemoveBackgroundItems, useRemoveBackground, useTaggingProgress, usePhotoJobRefresh, BulkItemFilters, BulkOperationParams, tagProcessingLabel, formatAnalyzingElapsed, deriveQueueSummary } from '@/lib/hooks/use-items';
 import { useUserTimezone } from '@/lib/hooks/use-user';
 import { usePreferences } from '@/lib/hooks/use-preferences';
+import { usePalette } from '@/lib/hooks/use-palette';
+import { PALETTE_FILTERS } from '@/lib/palette';
+import { PaletteBadge } from '@/components/palette/palette-verdict';
 import { colorSwatch, normalizeColor } from '@/lib/colors';
 import { Item } from '@/lib/types';
 import { useClothingTypes, useClothingColors, useSubtypeLabel, useTypeLabel } from '@/lib/hooks/use-translated-constants';
@@ -52,11 +55,15 @@ const SORT_OPTIONS = [
   { value: 'wear_count', order: 'asc' as const },
   { value: 'name', order: 'asc' as const },
   { value: 'name', order: 'desc' as const },
+  // Offered only once the user has a palette. Kept last, because the URL stores the index.
+  { value: 'palette_fit', order: 'desc' as const },
+  { value: 'palette_fit', order: 'asc' as const },
 ] as const;
 
 const SORT_LABEL_KEYS = [
   'newestFirst', 'oldestFirst', 'recentlyWorn', 'leastRecentlyWorn',
   'mostWorn', 'leastWorn', 'nameAZ', 'nameZA',
+  'paletteBest', 'paletteWorst',
 ] as const;
 
 function ItemCard({
@@ -284,6 +291,7 @@ function ItemCard({
             </TooltipProvider>
           )}
         </div>
+        {item.palette && <PaletteBadge match={item.palette} className="mt-1" />}
         {item.last_worn_at ? (
           <p className={`text-xs mt-1 ${getWornAgoColorClass(item.last_worn_at, userTimezone)}`}>
             {formatWornAgo(item.last_worn_at, userTimezone, t)}
@@ -340,9 +348,11 @@ export default function WardrobePage() {
   const router = useRouter();
   const userTimezone = useUserTimezone();
   const { data: preferences } = usePreferences();
+  const { data: palette } = usePalette();
   const neverSuggestedIds = new Set(preferences?.excluded_item_ids ?? []);
   const t = useTranslations('wardrobe');
   const tc = useTranslations('common');
+  const tp = useTranslations('palette');
   const clothingTypes = useClothingTypes();
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [exportDialogOpen, setExportDialogOpen] = useState(false);
@@ -365,6 +375,10 @@ export default function WardrobePage() {
   const [favoriteFilter, setFavoriteFilter] = useState<boolean | undefined>(() =>
     searchParams.get('favorite') === 'true' ? true : undefined
   );
+  const [paletteFilter, setPaletteFilter] = useState(() => {
+    const raw = searchParams.get('palette') ?? '';
+    return Object.hasOwn(PALETTE_FILTERS, raw) ? raw : 'all';
+  });
   const [showFilters, setShowFilters] = useState(false);
   const [page, setPage] = useState(() => {
     const raw = Number(searchParams.get('page'));
@@ -412,6 +426,7 @@ export default function WardrobePage() {
     if (sortIndex !== 0) params.set('sort', String(sortIndex)); else params.delete('sort');
     if (needsWash) params.set('needsWash', 'true'); else params.delete('needsWash');
     if (favoriteFilter) params.set('favorite', 'true'); else params.delete('favorite');
+    if (paletteFilter !== 'all') params.set('palette', paletteFilter); else params.delete('palette');
     if (page !== 1) params.set('page', String(page)); else params.delete('page');
     if (pageSize !== DEFAULT_PAGE_SIZE) params.set('pageSize', String(pageSize)); else params.delete('pageSize');
 
@@ -419,7 +434,7 @@ export default function WardrobePage() {
     if (next !== searchParams.toString()) {
       router.replace(next ? `/dashboard/wardrobe?${next}` : '/dashboard/wardrobe', { scroll: false });
     }
-  }, [search, typeFilter, sortIndex, needsWash, favoriteFilter, page, pageSize, searchParams, router]);
+  }, [search, typeFilter, sortIndex, needsWash, favoriteFilter, paletteFilter, page, pageSize, searchParams, router]);
 
   const sortOption = SORT_OPTIONS[sortIndex];
 
@@ -428,6 +443,7 @@ export default function WardrobePage() {
     type: typeFilter !== 'all' ? typeFilter : undefined,
     needs_wash: needsWash,
     favorite: favoriteFilter,
+    ...PALETTE_FILTERS[paletteFilter],
     is_archived: false,
   };
   const filters = { ...listFilters, sort_by: sortOption.value, sort_order: sortOption.order };
@@ -436,6 +452,7 @@ export default function WardrobePage() {
     needsWash !== undefined,
     favoriteFilter !== undefined,
     typeFilter !== 'all',
+    paletteFilter !== 'all',
   ].filter(Boolean).length;
 
   // Fetch items with automatic polling (faster when items are processing)
@@ -481,7 +498,7 @@ export default function WardrobePage() {
   // Clear selection when filters change (but not page - allow cross-page selection)
   useEffect(() => {
     setSelection({ mode: 'none', selectedIds: new Set(), excludedIds: new Set() });
-  }, [search, typeFilter, needsWash, favoriteFilter, sortIndex]);
+  }, [search, typeFilter, needsWash, favoriteFilter, paletteFilter, sortIndex]);
 
   const handleRetry = (itemId: string) => {
     reanalyze.mutate(itemId, {
@@ -783,11 +800,13 @@ export default function WardrobePage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {SORT_OPTIONS.map((opt, i) => (
-                  <SelectItem key={i} value={String(i)}>
-                    {t(`sort.${SORT_LABEL_KEYS[i]}`)}
-                  </SelectItem>
-                ))}
+                {SORT_OPTIONS.map((opt, i) =>
+                  opt.value === 'palette_fit' && !palette && i !== sortIndex ? null : (
+                    <SelectItem key={i} value={String(i)}>
+                      {t(`sort.${SORT_LABEL_KEYS[i]}`)}
+                    </SelectItem>
+                  )
+                )}
               </SelectContent>
             </Select>
             <Button
@@ -876,6 +895,28 @@ export default function WardrobePage() {
               {t('favorites')}
             </Button>
 
+            {(palette || paletteFilter !== 'all') && (
+              <Select
+                value={paletteFilter}
+                onValueChange={(value) => {
+                  setPaletteFilter(value);
+                  setPage(1);
+                }}
+              >
+                <SelectTrigger className="w-[210px] h-8 text-xs" aria-label={tp('title')}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{tp('filters.all')}</SelectItem>
+                  {Object.keys(PALETTE_FILTERS).map((key) => (
+                    <SelectItem key={key} value={key}>
+                      {tp(`filters.${key}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+
             {activeFilterCount > 0 && (
               <Button
                 variant="ghost"
@@ -885,6 +926,7 @@ export default function WardrobePage() {
                   setTypeFilter('all');
                   setNeedsWash(undefined);
                   setFavoriteFilter(undefined);
+                  setPaletteFilter('all');
                   setPage(1);
                 }}
               >
@@ -916,7 +958,7 @@ export default function WardrobePage() {
           ))}
         </div>
       ) : items.length === 0 ? (
-        search || typeFilter !== 'all' || needsWash !== undefined || favoriteFilter !== undefined ? (
+        search || activeFilterCount > 0 ? (
           <div className="text-center py-8">
             <p className="text-muted-foreground">
               {t('errors.noItemsFound')}
@@ -929,6 +971,7 @@ export default function WardrobePage() {
                 setTypeFilter('all');
                 setNeedsWash(undefined);
                 setFavoriteFilter(undefined);
+                setPaletteFilter('all');
                 setPage(1);
               }}
             >

@@ -147,5 +147,6 @@
     "title": "加载此页面失败"
   },
   "WASH_DATE_IN_FUTURE": "洗涤日期不能晚于今天。",
-  "WORN_DATE_IN_FUTURE": "穿着日期不能晚于今天。"
+  "WORN_DATE_IN_FUTURE": "穿着日期不能晚于今天。",
+  "PALETTE_NOT_SET": "请先在设置中创建色板。"
 }

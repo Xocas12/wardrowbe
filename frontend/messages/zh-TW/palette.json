@@ -1,0 +1,97 @@
+{
+  "title": "個人色盤",
+  "description": "儲存適合你的顏色，查看每件衣物與它們的接近程度。色盤只反映你在這裡填寫的內容。",
+  "loadFailed": "無法載入色盤，請重新整理頁面再試。",
+  "startEmpty": "輸入我自己的顏色",
+  "startEmptyHint": "如果你已經做過色彩診斷或有色卡，推薦選這個。",
+  "startPreset": "或從一個季型開始",
+  "presetNote": "季型只是起點，不是診斷。之後每種顏色都可以修改。",
+  "replaceWithPreset": "替換為某個季型",
+  "save": "儲存色盤",
+  "saved": "色盤已儲存",
+  "savedRescoring": "色盤已儲存，衣物正在背景更新。",
+  "saveFailed": "無法儲存色盤",
+  "remove": "刪除色盤",
+  "confirmRemove": "要刪除色盤嗎？衣物將不再顯示對比結果。",
+  "removed": "色盤已刪除",
+  "removeFailed": "無法刪除色盤",
+  "editor": {
+    "paletteName": "色盤名稱",
+    "empty": "還沒有顏色，請在下方新增。",
+    "pickColor": "選擇顏色",
+    "color": "顏色",
+    "name": "名稱",
+    "role": "用途",
+    "newColor": "新顏色",
+    "addAs": "新增為",
+    "addColor": "新增顏色",
+    "addShade": "依色名新增",
+    "editSwatch": "編輯 {swatch}",
+    "full": "色盤最多可容納 {max} 種顏色。"
+  },
+  "roles": {
+    "core": "最佳顏色",
+    "neutral": "中性色",
+    "accent": "點綴色",
+    "avoid": "避開的顏色"
+  },
+  "roleHints": {
+    "core": "用於上衣、外搭和靠近臉部的衣物",
+    "neutral": "你的黑、藏青、奶油或灰",
+    "accent": "少量使用",
+    "avoid": "你不太想穿的顏色"
+  },
+  "badge": {
+    "in": "在色盤內",
+    "near": "接近色盤",
+    "off": "在色盤外",
+    "avoid": "屬於避開的顏色"
+  },
+  "badgeProbably": {
+    "in": "可能在色盤內",
+    "near": "可能接近色盤",
+    "off": "可能在色盤外",
+    "avoid": "可能屬於避開的顏色"
+  },
+  "explanation": {
+    "thisColor": "此顏色",
+    "nearest": "色盤中最接近：{swatch}",
+    "avoided": "接近你避開的顏色：{swatch}",
+    "differences": "相比之下：{differences}"
+  },
+  "reasons": {
+    "lighter": "更淺",
+    "darker": "更深",
+    "more_saturated": "更鮮豔",
+    "more_muted": "更柔和",
+    "warmer": "更暖",
+    "cooler": "更冷"
+  },
+  "rangeNotes": {
+    "darker_than_palette": "比色盤中大多數顏色更深。",
+    "lighter_than_palette": "比色盤中大多數顏色更淺。",
+    "more_muted_than_palette": "比色盤中大多數顏色更柔和。",
+    "brighter_than_palette": "比色盤中大多數顏色更鮮豔。"
+  },
+  "filters": {
+    "all": "色盤：全部",
+    "in": "在色盤內",
+    "near": "接近色盤",
+    "outside": "在色盤外",
+    "outsideNearFace": "色盤外且靠近臉部"
+  },
+  "presets": {
+    "light-spring": "淺春",
+    "true-spring": "暖春",
+    "bright-spring": "淨春",
+    "light-summer": "淺夏",
+    "true-summer": "冷夏",
+    "soft-summer": "柔夏",
+    "soft-autumn": "柔秋",
+    "true-autumn": "暖秋",
+    "dark-autumn": "深秋",
+    "dark-winter": "深冬",
+    "true-winter": "冷冬",
+    "bright-winter": "淨冬"
+  }
+}

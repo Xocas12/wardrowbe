@@ -1,0 +1,97 @@
+{
+  "title": "컬러 팔레트",
+  "description": "나에게 어울리는 색을 저장하고 각 아이템과 비교해 보세요. 여기에 입력한 내용만 반영돼요.",
+  "loadFailed": "팔레트를 불러오지 못했어요. 페이지를 새로고침해 주세요.",
+  "startEmpty": "내 색상 직접 입력",
+  "startEmptyHint": "이미 퍼스널 컬러 진단을 받았거나 컬러 팬이 있다면 추천해요.",
+  "startPreset": "또는 시즌에서 시작하기",
+  "presetNote": "시즌은 시작점일 뿐 진단이 아니에요. 모든 색은 나중에 바꿀 수 있어요.",
+  "replaceWithPreset": "시즌으로 바꾸기",
+  "save": "팔레트 저장",
+  "saved": "팔레트를 저장했어요",
+  "savedRescoring": "팔레트를 저장했어요. 아이템은 백그라운드에서 업데이트 중이에요.",
+  "saveFailed": "팔레트를 저장하지 못했어요",
+  "remove": "팔레트 삭제",
+  "confirmRemove": "컬러 팔레트를 삭제할까요? 아이템에 비교 결과가 더 이상 표시되지 않아요.",
+  "removed": "팔레트를 삭제했어요",
+  "removeFailed": "팔레트를 삭제하지 못했어요",
+  "editor": {
+    "paletteName": "팔레트 이름",
+    "empty": "아직 색이 없어요. 아래에서 첫 색을 추가하세요.",
+    "pickColor": "색 선택",
+    "color": "색",
+    "name": "이름",
+    "role": "용도",
+    "newColor": "새 색",
+    "addAs": "추가 용도",
+    "addColor": "색 추가",
+    "addShade": "이름 있는 색조 추가",
+    "editSwatch": "{swatch} 편집",
+    "full": "팔레트에는 색을 최대 {max}개까지 담을 수 있어요."
+  },
+  "roles": {
+    "core": "베스트 컬러",
+    "neutral": "뉴트럴",
+    "accent": "포인트 컬러",
+    "avoid": "피할 색"
+  },
+  "roleHints": {
+    "core": "상의, 겉옷 등 얼굴 가까이 입는 옷에",
+    "neutral": "나만의 블랙, 네이비, 크림, 그레이",
+    "accent": "조금씩 쓰는 색",
+    "avoid": "입고 싶지 않은 색"
+  },
+  "badge": {
+    "in": "팔레트 안",
+    "near": "팔레트와 비슷함",
+    "off": "팔레트 밖",
+    "avoid": "피할 색"
+  },
+  "badgeProbably": {
+    "in": "아마 팔레트 안",
+    "near": "아마 팔레트와 비슷함",
+    "off": "아마 팔레트 밖",
+    "avoid": "아마 피할 색"
+  },
+  "explanation": {
+    "thisColor": "이 색",
+    "nearest": "팔레트에서 가장 가까운 색: {swatch}",
+    "avoided": "피할 색과 가까움: {swatch}",
+    "differences": "비교하면: {differences}"
+  },
+  "reasons": {
+    "lighter": "더 밝음",
+    "darker": "더 어두움",
+    "more_saturated": "더 선명함",
+    "more_muted": "더 차분함",
+    "warmer": "더 따뜻함",
+    "cooler": "더 차가움"
+  },
+  "rangeNotes": {
+    "darker_than_palette": "팔레트의 대부분보다 어두워요.",
+    "lighter_than_palette": "팔레트의 대부분보다 밝아요.",
+    "more_muted_than_palette": "팔레트의 대부분보다 차분해요.",
+    "brighter_than_palette": "팔레트의 대부분보다 선명해요."
+  },
+  "filters": {
+    "all": "팔레트: 전체",
+    "in": "팔레트 안",
+    "near": "팔레트와 비슷함",
+    "outside": "팔레트 밖",
+    "outsideNearFace": "팔레트 밖, 얼굴 가까이"
+  },
+  "presets": {
+    "light-spring": "라이트 스프링",
+    "true-spring": "트루 스프링",
+    "bright-spring": "브라이트 스프링",
+    "light-summer": "라이트 서머",
+    "true-summer": "트루 서머",
+    "soft-summer": "소프트 서머",
+    "soft-autumn": "소프트 어텀",
+    "true-autumn": "트루 어텀",
+    "dark-autumn": "다크 어텀",
+    "dark-winter": "다크 윈터",
+    "true-winter": "트루 윈터",
+    "bright-winter": "브라이트 윈터"
+  }
+}

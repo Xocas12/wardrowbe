@@ -147,5 +147,6 @@
     "title": "Seite konnte nicht geladen werden"
   },
   "WASH_DATE_IN_FUTURE": "Ein Waschen kann nicht nach heute datiert werden.",
-  "WORN_DATE_IN_FUTURE": "Ein Tragen kann nicht nach heute datiert werden."
+  "WORN_DATE_IN_FUTURE": "Ein Tragen kann nicht nach heute datiert werden.",
+  "PALETTE_NOT_SET": "Richte zuerst in den Einstellungen eine Farbpalette ein."
 }

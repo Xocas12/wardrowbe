@@ -354,7 +354,9 @@
     "nameZA": "이름 ㅎ–ㄱ",
     "newestFirst": "최신순",
     "oldestFirst": "오래된 순",
-    "recentlyWorn": "최근 착용순"
+    "recentlyWorn": "최근 착용순",
+    "paletteBest": "팔레트에 가까운 순",
+    "paletteWorst": "팔레트에서 먼 순"
   },
   "splitPhoto": {
     "addBox": "상자 추가",

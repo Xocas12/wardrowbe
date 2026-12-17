@@ -147,5 +147,6 @@
     "title": "페이지를 불러오지 못했어요"
   },
   "WASH_DATE_IN_FUTURE": "세탁 날짜는 오늘 이후일 수 없습니다.",
-  "WORN_DATE_IN_FUTURE": "착용 날짜는 오늘 이후일 수 없습니다."
+  "WORN_DATE_IN_FUTURE": "착용 날짜는 오늘 이후일 수 없습니다.",
+  "PALETTE_NOT_SET": "먼저 설정에서 컬러 팔레트를 만들어 주세요."
 }

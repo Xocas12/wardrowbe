@@ -32,6 +32,7 @@ export const NAMESPACES = [
   'suggest',
   'history',
   'settings',
+  'palette',
   'family',
   'notifications',
   'analytics',

@@ -147,5 +147,6 @@
     "title": "Caricamento della pagina fallito"
   },
   "WASH_DATE_IN_FUTURE": "Un lavaggio non può avere una data successiva a oggi.",
-  "WORN_DATE_IN_FUTURE": "Un utilizzo non può avere una data successiva a oggi."
+  "WORN_DATE_IN_FUTURE": "Un utilizzo non può avere una data successiva a oggi.",
+  "PALETTE_NOT_SET": "Configura prima una palette di colori nelle impostazioni."
 }

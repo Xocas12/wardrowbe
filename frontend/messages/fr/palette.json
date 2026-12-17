@@ -1,0 +1,97 @@
+{
+  "title": "Palette de couleurs",
+  "description": "Enregistre les couleurs qui te vont et vois comment chaque pièce s'en rapproche. La palette ne reflète que ce que tu indiques ici.",
+  "loadFailed": "Impossible de charger ta palette. Recharge la page pour réessayer.",
+  "startEmpty": "Saisir mes propres couleurs",
+  "startEmptyHint": "Idéal si tu as déjà une analyse de couleurs ou un nuancier.",
+  "startPreset": "Ou partir d'une saison",
+  "presetNote": "Les saisons sont un point de départ, pas un diagnostic. Chaque couleur peut être modifiée ensuite.",
+  "replaceWithPreset": "Remplacer par une saison",
+  "save": "Enregistrer la palette",
+  "saved": "Palette enregistrée",
+  "savedRescoring": "Palette enregistrée. Tes pièces sont mises à jour en arrière-plan.",
+  "saveFailed": "Impossible d'enregistrer la palette",
+  "remove": "Supprimer la palette",
+  "confirmRemove": "Supprimer ta palette de couleurs ? Les pièces n'afficheront plus la comparaison.",
+  "removed": "Palette supprimée",
+  "removeFailed": "Impossible de supprimer la palette",
+  "editor": {
+    "paletteName": "Nom de la palette",
+    "empty": "Aucune couleur pour l'instant. Ajoute la première ci-dessous.",
+    "pickColor": "Choisir une couleur",
+    "color": "Couleur",
+    "name": "Nom",
+    "role": "Usage",
+    "newColor": "Nouvelle couleur",
+    "addAs": "Ajouter comme",
+    "addColor": "Ajouter la couleur",
+    "addShade": "Ajouter une teinte nommée",
+    "editSwatch": "Modifier {swatch}",
+    "full": "Une palette contient au maximum {max} couleurs."
+  },
+  "roles": {
+    "core": "Meilleures couleurs",
+    "neutral": "Neutres",
+    "accent": "Accents",
+    "avoid": "Couleurs à éviter"
+  },
+  "roleHints": {
+    "core": "pour les hauts, les couches et tout ce qui est près du visage",
+    "neutral": "ton noir, bleu marine, crème ou gris",
+    "accent": "par petites touches",
+    "avoid": "couleurs que tu préfères ne pas porter"
+  },
+  "badge": {
+    "in": "Dans la palette",
+    "near": "Proche de la palette",
+    "off": "Hors palette",
+    "avoid": "Dans tes couleurs à éviter"
+  },
+  "badgeProbably": {
+    "in": "Probablement dans la palette",
+    "near": "Probablement proche de la palette",
+    "off": "Probablement hors palette",
+    "avoid": "Probablement dans tes couleurs à éviter"
+  },
+  "explanation": {
+    "thisColor": "Cette couleur",
+    "nearest": "La plus proche dans ta palette : {swatch}",
+    "avoided": "Proche d'une couleur que tu évites : {swatch}",
+    "differences": "En comparaison, elle est {differences}."
+  },
+  "reasons": {
+    "lighter": "plus claire",
+    "darker": "plus foncée",
+    "more_saturated": "plus saturée",
+    "more_muted": "plus sourde",
+    "warmer": "plus chaude",
+    "cooler": "plus froide"
+  },
+  "rangeNotes": {
+    "darker_than_palette": "Plus foncée que la plupart des couleurs de ta palette.",
+    "lighter_than_palette": "Plus claire que la plupart des couleurs de ta palette.",
+    "more_muted_than_palette": "Plus sourde que la plupart des couleurs de ta palette.",
+    "brighter_than_palette": "Plus vive que la plupart des couleurs de ta palette."
+  },
+  "filters": {
+    "all": "Toute correspondance",
+    "in": "Dans la palette",
+    "near": "Proche de la palette",
+    "outside": "Hors palette",
+    "outsideNearFace": "Hors palette, près du visage"
+  },
+  "presets": {
+    "light-spring": "Printemps clair",
+    "true-spring": "Printemps pur",
+    "bright-spring": "Printemps vif",
+    "light-summer": "Été clair",
+    "true-summer": "Été pur",
+    "soft-summer": "Été doux",
+    "soft-autumn": "Automne doux",
+    "true-autumn": "Automne pur",
+    "dark-autumn": "Automne profond",
+    "dark-winter": "Hiver profond",
+    "true-winter": "Hiver pur",
+    "bright-winter": "Hiver vif"
+  }
+}

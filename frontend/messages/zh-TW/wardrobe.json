@@ -354,7 +354,9 @@
     "nameZA": "名稱 Z–A",
     "newestFirst": "最新優先",
     "oldestFirst": "最舊優先",
-    "recentlyWorn": "最近穿過"
+    "recentlyWorn": "最近穿過",
+    "paletteBest": "最接近色盤",
+    "paletteWorst": "最遠離色盤"
   },
   "splitPhoto": {
     "addBox": "新增框",

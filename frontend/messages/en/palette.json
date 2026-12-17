@@ -1,0 +1,97 @@
+{
+  "title": "Color palette",
+  "description": "Store the colors that suit you and see how each item compares. It only reflects what you enter here.",
+  "loadFailed": "Couldn't load your palette. Reload the page to try again.",
+  "startEmpty": "Enter my own colors",
+  "startEmptyHint": "Best if you already have a color analysis or a swatch fan.",
+  "startPreset": "Or start from a season",
+  "presetNote": "Seasons are starting points, not a diagnosis. Every color can be changed afterwards.",
+  "replaceWithPreset": "Replace with a season",
+  "save": "Save palette",
+  "saved": "Palette saved",
+  "savedRescoring": "Palette saved. Your items are being updated in the background.",
+  "saveFailed": "Couldn't save the palette",
+  "remove": "Remove palette",
+  "confirmRemove": "Remove your color palette? Items will no longer show how they compare.",
+  "removed": "Palette removed",
+  "removeFailed": "Couldn't remove the palette",
+  "editor": {
+    "paletteName": "Palette name",
+    "empty": "No colors yet. Add your first one below.",
+    "pickColor": "Pick a color",
+    "color": "Color",
+    "name": "Name",
+    "role": "Used as",
+    "newColor": "New color",
+    "addAs": "Add as",
+    "addColor": "Add color",
+    "addShade": "Add a named shade",
+    "editSwatch": "Edit {swatch}",
+    "full": "A palette holds at most {max} colors."
+  },
+  "roles": {
+    "core": "Best colors",
+    "neutral": "Neutrals",
+    "accent": "Accents",
+    "avoid": "Colors to avoid"
+  },
+  "roleHints": {
+    "core": "for tops, layers and anything near your face",
+    "neutral": "your own black, navy, cream or gray",
+    "accent": "in small doses",
+    "avoid": "colors you would rather not wear"
+  },
+  "badge": {
+    "in": "In palette",
+    "near": "Near palette",
+    "off": "Outside palette",
+    "avoid": "On your avoid list"
+  },
+  "badgeProbably": {
+    "in": "Probably in palette",
+    "near": "Probably near palette",
+    "off": "Probably outside palette",
+    "avoid": "Probably on your avoid list"
+  },
+  "explanation": {
+    "thisColor": "This color",
+    "nearest": "Nearest in your palette: {swatch}",
+    "avoided": "Close to a color you avoid: {swatch}",
+    "differences": "In comparison it is {differences}."
+  },
+  "reasons": {
+    "lighter": "lighter",
+    "darker": "darker",
+    "more_saturated": "more saturated",
+    "more_muted": "more muted",
+    "warmer": "warmer",
+    "cooler": "cooler"
+  },
+  "rangeNotes": {
+    "darker_than_palette": "Darker than most of your palette.",
+    "lighter_than_palette": "Lighter than most of your palette.",
+    "more_muted_than_palette": "More muted than most of your palette.",
+    "brighter_than_palette": "Brighter than most of your palette."
+  },
+  "filters": {
+    "all": "Any palette match",
+    "in": "In palette",
+    "near": "Near palette",
+    "outside": "Outside palette",
+    "outsideNearFace": "Outside, worn near the face"
+  },
+  "presets": {
+    "light-spring": "Light Spring",
+    "true-spring": "True Spring",
+    "bright-spring": "Bright Spring",
+    "light-summer": "Light Summer",
+    "true-summer": "True Summer",
+    "soft-summer": "Soft Summer",
+    "soft-autumn": "Soft Autumn",
+    "true-autumn": "True Autumn",
+    "dark-autumn": "Dark Autumn",
+    "dark-winter": "Dark Winter",
+    "true-winter": "True Winter",
+    "bright-winter": "Bright Winter"
+  }
+}

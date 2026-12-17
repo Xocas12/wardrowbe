@@ -354,7 +354,9 @@
     "nameZA": "Nom Z–A",
     "newestFirst": "Plus récents d'abord",
     "oldestFirst": "Plus anciens d'abord",
-    "recentlyWorn": "Récemment portés"
+    "recentlyWorn": "Récemment portés",
+    "paletteBest": "Les plus proches de la palette",
+    "paletteWorst": "Les plus éloignées de la palette"
   },
   "splitPhoto": {
     "addBox": "Ajouter un cadre",

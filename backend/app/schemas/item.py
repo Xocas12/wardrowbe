@@ -8,8 +8,10 @@ from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validat
 from app.models.item import ItemStatus, ProcessingKind, TaggingStatus
 from app.schemas.color import ColorList, ColorName
 from app.schemas.outfit import Occasion
+from app.schemas.palette import ItemPalette
 from app.utils.errors import ErrorParams
 from app.utils.garment_vocabulary import DEFAULT_WASH_INTERVALS
+from app.utils.palette_scoring import Verdict
 from app.utils.signed_urls import sign_image_url, sign_optional
 
 
@@ -159,6 +161,17 @@ class ItemResponse(ItemBase):
     archive_reason: str | None = None
     created_at: datetime
     updated_at: datetime
+    # The stored columns, served together as `palette`.
+    palette_fit: int | None = Field(None, exclude=True)
+    palette_verdict: Verdict | None = Field(None, exclude=True)
+    palette_match: dict | None = Field(None, exclude=True)
+
+    @computed_field
+    @property
+    def palette(self) -> ItemPalette | None:
+        if self.palette_verdict is None or self.palette_fit is None or not self.palette_match:
+            return None
+        return ItemPalette(fit=self.palette_fit, verdict=self.palette_verdict, **self.palette_match)
 
     @computed_field
     @property
@@ -248,6 +261,9 @@ class ItemFilterFields(BaseModel):
     needs_wash: bool | None = None
     is_archived: bool = False
     search: str | None = None
+    palette_verdict: list[Verdict] | None = None
+    # True keeps what is worn beside the face (tops, layers, scarves, hats), False the rest.
+    near_face: bool | None = None
 
 
 class ItemFilter(ItemFilterFields):

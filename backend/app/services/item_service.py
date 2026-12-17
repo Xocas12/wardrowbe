@@ -24,7 +24,9 @@ from app.schemas.item import (
     ItemFilterFields,
     ItemUpdate,
 )
+from app.services.palette_service import lock_palette, score_item
 from app.utils.errors import Coded
+from app.utils.palette_scoring import NEAR_FACE_TYPES
 from app.utils.tag_validation import normalize_tag_edits
 from app.workers.queues import IMAGE_PROCESSING_KINDS
 
@@ -162,6 +164,11 @@ class ItemService:
             clauses.append(ClothingItem.colors.overlap(filters.colors))
         if filters.needs_wash is not None:
             clauses.append(ClothingItem.needs_wash == filters.needs_wash)
+        if filters.palette_verdict:
+            clauses.append(ClothingItem.palette_verdict.in_(filters.palette_verdict))
+        if filters.near_face is not None:
+            near_face = ClothingItem.type.in_(NEAR_FACE_TYPES)
+            clauses.append(near_face if filters.near_face else ~near_face)
         if filters.search:
             search_term = f"%{filters.search}%"
             clauses.append(
@@ -200,6 +207,7 @@ class ItemService:
             "wear_count": ClothingItem.wear_count,
             "name": ClothingItem.name,
             "type": ClothingItem.type,
+            "palette_fit": ClothingItem.palette_fit,
         }
         sort_col = sort_columns.get(filters.sort_by or "", ClothingItem.created_at)
         if filters.sort_order == "asc":
@@ -314,6 +322,9 @@ class ItemService:
             favorite=item_data.favorite,
         )
 
+        if item.primary_color or item.colors:
+            score_item(item, await lock_palette(self.db, user_id))
+
         self.db.add(item)
         await self.db.flush()
         await self.db.refresh(item, ["additional_images"])
@@ -331,7 +342,9 @@ class ItemService:
         # Maintained below; a client cannot set or clear it.
         incoming.pop("user_edited_keys", None)
 
-        if incoming or any(field in update_data for field in _EDITABLE_ITEM_FIELDS):
+        edits_tags = bool(incoming) or any(f in update_data for f in _EDITABLE_ITEM_FIELDS)
+        if edits_tags:
+            palette = await lock_palette(self.db, item.user_id)
             # Re-read under a row lock and compare against that, not against `item`, which was
             # loaded before the lock: a re-analysis committing in between would otherwise be
             # overwritten without the person's change being recorded. Selecting columns still
@@ -412,6 +425,8 @@ class ItemService:
             for column in TAG_COLUMNS:
                 if column in incoming:
                     setattr(item, column, incoming[column])
+        if edits_tags:
+            score_item(item, palette)
 
         await self.db.flush()
         # Re-fetch with eager loading to ensure relationships are properly loaded

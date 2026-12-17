@@ -27,6 +27,10 @@ export const queryKeys = {
   weather: ['weather'] as const,
   preferences: ['preferences'] as const,
   family: ['family'] as const,
+  palette: {
+    current: ['palette'] as const,
+    presets: ['palette-presets'] as const,
+  },
 
   items: {
     all: ITEMS,

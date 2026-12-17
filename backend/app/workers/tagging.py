@@ -20,6 +20,7 @@ from app.services.ai_service import (
     repeats_identically,
 )
 from app.services.item_service import status_unless_archived
+from app.services.palette_service import lock_palette, score_item
 from app.utils.errors import Coded
 from app.utils.locale import DEFAULT_LOCALE
 from app.workers.db import get_db_session
@@ -287,7 +288,8 @@ async def tag_item_image(
                 await update_item_status_to_error(ctx, item_id, dict(MISSING_PHOTO_FAILURE))
                 return {"status": "error", "error": "Image not found"}
 
-            locale_result = await db.execute(select(User.locale).where(User.id == item.user_id))
+            user_id = item.user_id
+            locale_result = await db.execute(select(User.locale).where(User.id == user_id))
             locale = locale_result.scalar_one_or_none() or DEFAULT_LOCALE
 
             # Overwritten on every attempt (not set-once), so a retry's backoff wait
@@ -325,6 +327,7 @@ async def tag_item_image(
         # Update item in database
         db = get_db_session(ctx)
         try:
+            palette = await lock_palette(db, user_id)
             result = await db.execute(
                 select(ClothingItem).where(ClothingItem.id == UUID(item_id)).with_for_update()
             )
@@ -431,6 +434,7 @@ async def tag_item_image(
                 },
             }
 
+            score_item(item, palette)
             item.ai_completed_at = datetime.now(UTC)
 
             await db.commit()

@@ -17,6 +17,7 @@ from app.workers.notifications import (
     retry_failed_notifications,
     update_learning_profiles,
 )
+from app.workers.palette import rescore_palette_job
 from app.workers.queues import (
     IMAGE_PROCESSING_KINDS,
     TAGGING_QUEUE,
@@ -142,6 +143,7 @@ async def shutdown(ctx: dict) -> None:
 class WorkerSettings:
     functions = [
         tag_item_image,
+        rescore_palette_job,
         retry_failed_notifications,
         check_scheduled_notifications,
         process_scheduled_notification,

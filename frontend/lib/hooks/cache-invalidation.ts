@@ -61,6 +61,12 @@ export function invalidatePrimaryImageQueries(queryClient: QueryClient, itemId: 
   invalidateItemPhotoViews(queryClient);
 }
 
+// Every item carries a verdict derived from the palette.
+export function invalidatePaletteCaches(queryClient: QueryClient) {
+  invalidateItemListCaches(queryClient);
+  queryClient.invalidateQueries({ queryKey: queryKeys.everyItem });
+}
+
 export function invalidateOutfitCaches(queryClient: QueryClient, outfitId?: string) {
   queryClient.invalidateQueries({ queryKey: queryKeys.outfits.all });
   if (outfitId !== undefined) {

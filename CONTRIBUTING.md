@@ -226,6 +226,13 @@ scale live in `backend/app/data/scales.json`, and the preference defaults (occas
 sensitivity, layering, variety) in `backend/app/data/preference_defaults.json`; both are generated
 the same way.
 
+### Colour palette presets
+
+The twelve season presets in `backend/app/data/palette_presets.json` are generated. To change one, edit
+the axes in `backend/scripts/gen_palette_presets.py`, run `python backend/scripts/gen_palette_presets.py`
+and commit the file; a test fails when it is stale. Their names live under `presets` in each locale's
+`palette.json`.
+
 ## Project Structure
 
 ### Backend

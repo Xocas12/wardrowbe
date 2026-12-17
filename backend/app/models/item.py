@@ -12,6 +12,7 @@ from sqlalchemy import (
     ForeignKey,
     Integer,
     Numeric,
+    SmallInteger,
     String,
     Text,
     func,
@@ -85,6 +86,13 @@ class ClothingItem(Base):
     style: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
     formality: Mapped[str | None] = mapped_column(String(50))
     season: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
+
+    # How the item's colours sit in the user's palette. Derived: whatever writes an item's colours
+    # calls palette_service.score_item, and a palette change rescores every item. NULL when there
+    # is no palette, or no colour to judge.
+    palette_fit: Mapped[int | None] = mapped_column(SmallInteger)
+    palette_verdict: Mapped[str | None] = mapped_column(String(10))
+    palette_match: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
 
     # AI metadata
     status: Mapped[ItemStatus] = mapped_column(

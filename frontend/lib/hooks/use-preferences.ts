@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react';
 import { api } from '@/lib/api';
 import { useSetTokenIfAvailable, applySessionToken } from '@/lib/hooks/use-session-token';
 import { Preferences } from '@/lib/types';
+import { invalidatePaletteCaches } from '@/lib/hooks/cache-invalidation';
 import { queryKeys } from '@/lib/hooks/query-keys';
 
 export function usePreferences() {
@@ -44,6 +45,9 @@ export function useResetPreferences() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.preferences });
+      // A reset drops the colour palette as well.
+      queryClient.invalidateQueries({ queryKey: queryKeys.palette.current });
+      invalidatePaletteCaches(queryClient);
     },
   });
 }

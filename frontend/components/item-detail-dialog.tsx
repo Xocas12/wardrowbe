@@ -88,6 +88,7 @@ import {
   useTypeLabel,
 } from '@/lib/hooks/use-translated-constants';
 import { ColorEyedropper } from '@/components/color-eyedropper';
+import { ItemPaletteDetail } from '@/components/palette/palette-verdict';
 import { ACCEPTED_IMAGE_INPUT } from '@/lib/image-types';
 import { GeneratePairingsDialog } from '@/components/generate-pairings-dialog';
 import { ItemTagsEditor } from '@/components/item-tags-editor';
@@ -949,6 +950,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                         <span>{colorInfo.name}</span>
                       </div>
                     )}
+                    {item.palette && <ItemPaletteDetail match={item.palette} />}
                     {item.wear_count > 0 && (
                       <div className="flex items-center gap-2 text-sm">
                         <Calendar className="h-4 w-4 text-muted-foreground" />

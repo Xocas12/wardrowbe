@@ -1,5 +1,6 @@
 import { CLOTHING_TYPE_VALUES, OCCASION_VALUES } from '@/lib/generated/garment-vocabulary';
 import type { ApiErrorParams } from '@/lib/api';
+import type { ItemPalette, PaletteVerdict } from '@/lib/palette';
 
 // API response types matching backend schemas
 
@@ -42,6 +43,7 @@ export interface Item {
   tags: ItemTags;
   colors: string[];
   primary_color?: string;
+  palette?: ItemPalette | null;
   status: 'processing' | 'ready' | 'error' | 'archived';
   ai_processed: boolean;
   ai_confidence?: number;
@@ -139,6 +141,8 @@ export interface ItemFilter {
   needs_wash?: boolean;
   is_archived?: boolean;
   search?: string;
+  palette_verdict?: PaletteVerdict[];
+  near_face?: boolean;
   sort_by?: string;
   sort_order?: 'asc' | 'desc';
   ids?: string;

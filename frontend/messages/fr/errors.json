@@ -147,5 +147,6 @@
     "title": "Échec du chargement de cette page"
   },
   "WASH_DATE_IN_FUTURE": "Un lavage ne peut pas être daté après aujourd'hui.",
-  "WORN_DATE_IN_FUTURE": "Un port ne peut pas être daté après aujourd'hui."
+  "WORN_DATE_IN_FUTURE": "Un port ne peut pas être daté après aujourd'hui.",
+  "PALETTE_NOT_SET": "Configure d'abord une palette de couleurs dans les paramètres."
 }

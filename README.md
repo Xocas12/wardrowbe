@@ -51,6 +51,7 @@ Self-hosted wardrobe management with AI-powered outfit recommendations. Take pho
 - **Family support** - Manage wardrobes for household members
 - **Wear tracking** - History, ratings, and outfit feedback
 - **Analytics** - See what you wear, what you don't, color distribution
+- **Color palette** - Save the colors that suit you and see how every item compares
 - **Fully self-hosted** - Your data stays on your hardware
 - **Works with any AI** - OpenAI, Ollama, LocalAI, or any OpenAI-compatible API
 - **8 languages** - English, Chinese (Simplified & Traditional), Korean, Japanese, French, German, Italian. Pick one in Settings or let it follow your browser; to add or improve a translation, see [Internationalization](CONTRIBUTING.md#internationalization)

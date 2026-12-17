@@ -31,6 +31,7 @@ import {
 import { translateCode, useDescribeError, type ErrorTranslator } from '@/lib/errors';
 import { Preferences, StyleProfile, AIEndpoint } from '@/lib/types';
 import { useClothingColors, useOccasionOptions } from '@/lib/hooks/use-translated-constants';
+import { PaletteCard } from '@/components/palette/palette-card';
 import { toF, toCelsius } from '@/lib/temperature';
 import { PREFERENCE_DEFAULTS } from '@/lib/generated/preference-defaults';
 import { AVOID_REPEAT_DAYS, STYLE_SCORE, TEMPERATURE_THRESHOLDS_CELSIUS } from '@/lib/generated/scales';
@@ -190,6 +191,7 @@ export default function SettingsPage() {
   const [formData, setFormData] = useState<Partial<Preferences>>({});
   const occasions = useOccasionOptions([formData.default_occasion, preferences?.default_occasion]);
   const [hasChanges, setHasChanges] = useState(false);
+  const [paletteDirty, setPaletteDirty] = useState(false);
   const [endpointTests, setEndpointTests] = useState<Record<number, EndpointTestResult>>({});
   const endpointName = (endpoint: AIEndpoint, index: number) =>
     endpoint.name || t('aiEndpoints.fallbackName', { number: index + 1 });
@@ -370,7 +372,7 @@ export default function SettingsPage() {
     timezone !== (userProfile.timezone || 'UTC')
   );
 
-  const isDirty = hasChanges || measurementsDirty || !!hasLocationChanges;
+  const isDirty = hasChanges || measurementsDirty || paletteDirty || !!hasLocationChanges;
 
   useEffect(() => {
     if (!isDirty) return;
@@ -778,6 +780,8 @@ export default function SettingsPage() {
             />
           </CardContent>
         </Card>
+
+        <PaletteCard onDirtyChange={setPaletteDirty} />
 
         {/* Style Profile */}
         <Card>

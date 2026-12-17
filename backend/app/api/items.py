@@ -167,6 +167,8 @@ async def list_items(
     needs_wash: bool | None = None,
     is_archived: bool = False,
     search: str | None = None,
+    palette_verdict: str | None = None,
+    near_face: bool | None = None,
     sort_by: str | None = None,
     sort_order: str = "desc",
 ) -> ItemListResponse:
@@ -182,6 +184,8 @@ async def list_items(
         needs_wash=needs_wash,
         is_archived=is_archived,
         search=search,
+        palette_verdict=palette_verdict.split(",") if palette_verdict else None,
+        near_face=near_face,
         sort_by=sort_by,
         sort_order=sort_order,
     )

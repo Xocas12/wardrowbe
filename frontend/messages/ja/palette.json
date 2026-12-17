@@ -1,0 +1,97 @@
+{
+  "title": "カラーパレット",
+  "description": "自分に合う色を登録すると、各アイテムとの相性がわかります。ここに入力した内容だけが反映されます。",
+  "loadFailed": "パレットを読み込めませんでした。ページを再読み込みしてください。",
+  "startEmpty": "自分の色を入力する",
+  "startEmptyHint": "パーソナルカラー診断やカラーファンをすでにお持ちの方におすすめです。",
+  "startPreset": "シーズンから始める",
+  "presetNote": "シーズンは出発点であり、診断ではありません。色はあとからすべて変更できます。",
+  "replaceWithPreset": "シーズンに置き換える",
+  "save": "パレットを保存",
+  "saved": "パレットを保存しました",
+  "savedRescoring": "パレットを保存しました。アイテムはバックグラウンドで更新中です。",
+  "saveFailed": "パレットを保存できませんでした",
+  "remove": "パレットを削除",
+  "confirmRemove": "カラーパレットを削除しますか？アイテムに比較結果が表示されなくなります。",
+  "removed": "パレットを削除しました",
+  "removeFailed": "パレットを削除できませんでした",
+  "editor": {
+    "paletteName": "パレット名",
+    "empty": "まだ色がありません。下から追加してください。",
+    "pickColor": "色を選ぶ",
+    "color": "色",
+    "name": "名前",
+    "role": "用途",
+    "newColor": "新しい色",
+    "addAs": "追加先",
+    "addColor": "色を追加",
+    "addShade": "色名から追加",
+    "editSwatch": "{swatch}を編集",
+    "full": "パレットに登録できる色は最大{max}色です。"
+  },
+  "roles": {
+    "core": "ベストカラー",
+    "neutral": "ニュートラル",
+    "accent": "アクセント",
+    "avoid": "避けたい色"
+  },
+  "roleHints": {
+    "core": "トップスや羽織りなど顔まわりに",
+    "neutral": "自分にとっての黒、紺、クリーム、グレー",
+    "accent": "少しだけ取り入れる色",
+    "avoid": "あまり着たくない色"
+  },
+  "badge": {
+    "in": "パレット内",
+    "near": "パレットに近い",
+    "off": "パレット外",
+    "avoid": "避けたい色"
+  },
+  "badgeProbably": {
+    "in": "おそらくパレット内",
+    "near": "おそらくパレットに近い",
+    "off": "おそらくパレット外",
+    "avoid": "おそらく避けたい色"
+  },
+  "explanation": {
+    "thisColor": "この色",
+    "nearest": "パレットで最も近い色：{swatch}",
+    "avoided": "避けたい色に近い：{swatch}",
+    "differences": "比べると：{differences}"
+  },
+  "reasons": {
+    "lighter": "明るい",
+    "darker": "暗い",
+    "more_saturated": "鮮やか",
+    "more_muted": "くすんでいる",
+    "warmer": "暖かみがある",
+    "cooler": "涼しげ"
+  },
+  "rangeNotes": {
+    "darker_than_palette": "パレットの大半より暗い色です。",
+    "lighter_than_palette": "パレットの大半より明るい色です。",
+    "more_muted_than_palette": "パレットの大半よりくすんだ色です。",
+    "brighter_than_palette": "パレットの大半より鮮やかな色です。"
+  },
+  "filters": {
+    "all": "パレット：すべて",
+    "in": "パレット内",
+    "near": "パレットに近い",
+    "outside": "パレット外",
+    "outsideNearFace": "パレット外・顔まわり"
+  },
+  "presets": {
+    "light-spring": "ライトスプリング",
+    "true-spring": "トゥルースプリング",
+    "bright-spring": "ブライトスプリング",
+    "light-summer": "ライトサマー",
+    "true-summer": "トゥルーサマー",
+    "soft-summer": "ソフトサマー",
+    "soft-autumn": "ソフトオータム",
+    "true-autumn": "トゥルーオータム",
+    "dark-autumn": "ダークオータム",
+    "dark-winter": "ダークウィンター",
+    "true-winter": "トゥルーウィンター",
+    "bright-winter": "ブライトウィンター"
+  }
+}

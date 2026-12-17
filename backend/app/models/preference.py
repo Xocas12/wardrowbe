@@ -37,6 +37,9 @@ class UserPreference(Base):
     # Color preferences
     color_favorites: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
     color_avoid: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
+    # The personal palette document (PaletteResponse in schemas/palette.py), NULL until the user
+    # sets one up. Only PaletteService writes it, because every change must rescore their items.
+    color_palette: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
 
     # Style preferences
     style_profile: Mapped[dict] = mapped_column(JSONB, default=dict)

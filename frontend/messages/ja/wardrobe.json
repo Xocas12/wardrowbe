@@ -354,7 +354,9 @@
     "nameZA": "名前 Z–A",
     "newestFirst": "新しい順",
     "oldestFirst": "古い順",
-    "recentlyWorn": "最近着用"
+    "recentlyWorn": "最近着用",
+    "paletteBest": "パレットに近い順",
+    "paletteWorst": "パレットから遠い順"
   },
   "splitPhoto": {
     "addBox": "枠を追加",

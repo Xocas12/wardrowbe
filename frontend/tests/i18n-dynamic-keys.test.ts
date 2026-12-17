@@ -4,6 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { OCCASION_VALUES } from '@/lib/generated/garment-vocabulary';
 import { CLOTHING_COLORS, CLOTHING_SUBTYPES, CLOTHING_TYPES, OUTFIT_STATUSES } from '@/lib/types';
 import { SUPPORTED_LOCALES } from '@/lib/i18n/locales';
+import {
+  PALETTE_FILTERS,
+  PALETTE_RANGE_NOTES,
+  PALETTE_REASONS,
+  PALETTE_VERDICTS,
+  PRESET_KEYS,
+  SWATCH_ROLES,
+} from '@/lib/palette';
 
 // scripts/i18n-keys.mjs resolves t('literal') call sites, but several components build the key at
 // runtime, e.g. t(`status.${status}`) or t(ct.value). Those are invisible to static analysis and
@@ -42,6 +50,7 @@ const CALENDAR_WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as c
 const WARDROBE_SORTS = [
   'newestFirst', 'oldestFirst', 'recentlyWorn', 'leastRecentlyWorn',
   'mostWorn', 'leastWorn', 'nameAZ', 'nameZA',
+  'paletteBest', 'paletteWorst',
 ] as const;
 const BODY_FIELDS = ['height', 'weight', 'chest', 'waist', 'hips', 'inseam'] as const;
 const SIZE_FIELDS = ['shirt_size', 'pants_size', 'dress_size', 'shoe_size'] as const;
@@ -61,6 +70,14 @@ const DYNAMIC_KEYS: Array<[string, readonly string[]]> = [
   ['wardrobe.sort', WARDROBE_SORTS],
   ['settings.body.fields', BODY_FIELDS],
   ['settings.body.sizePlaceholders', SIZE_FIELDS],
+  ['palette.presets', PRESET_KEYS],
+  ['palette.roles', SWATCH_ROLES],
+  ['palette.roleHints', SWATCH_ROLES],
+  ['palette.badge', PALETTE_VERDICTS],
+  ['palette.badgeProbably', PALETTE_VERDICTS],
+  ['palette.reasons', PALETTE_REASONS],
+  ['palette.rangeNotes', PALETTE_RANGE_NOTES],
+  ['palette.filters', Object.keys(PALETTE_FILTERS)],
 ];
 
 describe('runtime-built translation keys', () => {

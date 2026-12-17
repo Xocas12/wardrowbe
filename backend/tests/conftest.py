@@ -209,3 +209,15 @@ def sample_tags() -> dict[str, Any]:
         "season": ["spring", "fall", "all-season"],
         "confidence": 0.85,
     }
+
+
+@pytest_asyncio.fixture
+async def other_user(db_session) -> User:
+    user = User(
+        id=uuid4(),
+        external_id=f"other-{uuid4()}",
+        email=f"{uuid4()}@example.com",
+        display_name="Other",
+    )
+    await add_users_with_identities(db_session, user)
+    return user

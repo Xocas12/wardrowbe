@@ -1,9 +1,10 @@
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm.attributes import flag_modified
 
+from app.models.item import ClothingItem
 from app.models.preference import UserPreference
 from app.schemas.preference import PreferenceUpdate, StyleProfile
 from app.utils.preference_defaults import (
@@ -119,6 +120,17 @@ class PreferenceService:
         preferences = await self.get_preferences(user_id)
         if preferences:
             await self.db.delete(preferences)
+            # The palette goes with the row, so the verdicts derived from it have to go too.
+            await self.db.execute(
+                update(ClothingItem)
+                .where(ClothingItem.user_id == user_id, ClothingItem.palette_verdict.is_not(None))
+                .values(
+                    palette_fit=None,
+                    palette_verdict=None,
+                    palette_match=None,
+                )
+                .execution_options(synchronize_session=False)
+            )
             await self.db.commit()
 
         return await self.get_or_create_preferences(user_id)
